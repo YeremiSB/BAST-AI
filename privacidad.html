@@ -1,87 +1,266 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad — BAST AI</title>
-<meta name="description" content="Política de privacidad de BAST AI: qué datos tratamos, cómo se usa el acceso a Gmail y cómo eliminarlos.">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:#0a0e0a; color:#e8eee8;
-         font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.65; }
-  main { max-width:820px; margin:0 auto; padding:44px 22px 70px; }
-  .brand { font-size:22px; font-weight:700; color:#43d17a; letter-spacing:.3px; margin-bottom:6px; }
-  h1 { font-size:30px; margin:6px 0 4px; }
-  .date { color:#9aa79a; font-size:14px; margin-bottom:26px; }
-  h2 { color:#43d17a; font-size:19px; margin-top:32px; }
-  p, li { font-size:15.5px; }
-  a { color:#43d17a; }
-  ul { padding-left:20px; }
-  .box { background:#111711; border:1px solid #2a332a; border-radius:12px; padding:14px 18px; margin:20px 0; }
-  footer { margin-top:42px; color:#9aa79a; font-size:13px; border-top:1px solid #2a332a; padding-top:16px; }
-  footer a { margin-right:16px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de privacidad — BAST AI</title>
+  <meta name="description" content="Política de privacidad de BAST AI: qué datos trata, cómo se usa el acceso a Gmail y cómo eliminarlos." />
+  <link rel="canonical" href="https://ai.yeremisb.com/privacidad.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Yeremi Shikene Sebastian Cusihuallpa" />
+  <meta name="theme-color" content="#0a0e0a" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BAST AI" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:title" content="Política de privacidad — BAST AI" />
+  <meta property="og:description" content="Qué datos trata BAST AI, cómo se usa el acceso a Gmail y cómo eliminarlos." />
+  <meta property="og:url" content="https://ai.yeremisb.com/privacidad.html" />
+  <meta property="og:image" content="https://yeremisb.com/og.jpg" />
+
+  <link rel="shortcut icon" href="https://yeremisb.com/favicon.ico">
+  <link rel="stylesheet" href="https://yeremisb.com/estilos.css">
+  <style>
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .fecha {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #a7e8c2;
+      background: var(--accent-suave);
+      border: 1px solid var(--accent-borde);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bloque {
+      margin-top: 2.5rem;
+    }
+
+    .bloque h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .bloque p,
+    .bloque li {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0.85rem;
+    }
+
+    .bloque p strong,
+    .bloque li strong {
+      color: var(--text);
+    }
+
+    .bloque ul {
+      list-style: none;
+      border-left: 2px solid var(--accent-borde);
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .bloque ul li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    .bloque a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .aviso {
+      background: var(--surface);
+      border: 1px solid var(--accent-borde);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .aviso p:last-child {
+      margin-bottom: 0;
+    }
+
+    .enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .enlaces a {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent-borde);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .enlaces a:hover {
+      background: var(--accent-suave);
+    }
+  </style>
 </head>
 <body>
-<main>
-  <div class="brand">BAST AI</div>
-  <h1>Política de privacidad</h1>
-  <div class="date">Última actualización: 21 de diciembre de 2026</div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-  <p>Esta política explica qué información trata <strong>BAST AI</strong> (la aplicación de escritorio para Windows y el sitio <a href="https://ai.yeremisb.com">ai.yeremisb.com</a>), para qué la usa y cómo puedes eliminarla. BAST AI es un asistente de inteligencia artificial creado por Yeremi Shikene Sebastian Cusihuallpa («YeremiSB»), con domicilio en Quillabamba, Cusco, Perú.</p>
+  <header>
+    <a href="https://ai.yeremisb.com/">BAST AI</a>
+    <a href="https://yeremisb.com/index.html">Inicio</a>
+    <a href="https://yeremisb.com/portafolio.html">Portafolio</a>
+    <a href="https://yeremisb.com/sobre-mi.html">Sobre mí</a>
+    <a href="https://yeremisb.com/contacto.html">Contacto</a>
+    <a class="compartir-x" href="https://x.com/intent/tweet?text=BAST%20AI%20%E2%80%94%20asistente%20de%20IA%20de%20YeremiSB&amp;url=https%3A%2F%2Fai.yeremisb.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Compartir esta página en X" title="Compartir en X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Compartir</span>
+    </a>
+  </header>
 
-  <h2>1. Datos que tratamos</h2>
-  <ul>
-    <li><strong>Conversaciones y archivos adjuntos:</strong> los mensajes que escribes, las imágenes y los documentos que adjuntas. Se guardan en una base de datos local (SQLite) en tu propio equipo.</li>
-    <li><strong>Clave de NVIDIA:</strong> si la configuras, se guarda solo en tu dispositivo para enviar tus mensajes al modelo de IA. Nunca se sube a nuestros servidores.</li>
-    <li><strong>Cuenta opcional:</strong> si inicias sesión con Google, tratamos tu nombre, correo electrónico y foto de perfil, y los tokens de sesión necesarios para sincronizar tus chats entre dispositivos.</li>
-    <li><strong>Correo (opcional):</strong> si conectas Gmail con OAuth, guardamos en tu dispositivo los tokens de acceso que Google emite y los datos de configuración del remitente (servidor, puerto, correo).</li>
-    <li><strong>Datos técnicos:</strong> el registro local de la aplicación en tu equipo. No usamos analítica, publicidad ni rastreadores.</li>
-  </ul>
+  <main>
+    <h1>Política de privacidad</h1>
+    <p class="fecha">Última actualización: 21 de diciembre de 2026</p>
+    <p class="intro">
+      Esta política explica qué información trata <strong>BAST AI</strong> (la aplicación de
+      escritorio para Windows y el sitio <a href="https://ai.yeremisb.com">ai.yeremisb.com</a>),
+      para qué la usa y cómo puedes eliminarla. BAST AI es un asistente de inteligencia artificial
+      creado por <strong>Yeremi Shikene Sebastian Cusihuallpa</strong> («YeremiSB»), con domicilio
+      en Quillabamba, Cusco, Perú.
+    </p>
 
-  <h2>2. Uso de datos de Google y Gmail</h2>
-  <p>Cuando conectas tu cuenta de Google, solicitamos el permiso <code>https://www.googleapis.com/auth/gmail.send</code>. Ese permiso se usa <strong>únicamente para enviar</strong>, por la API de Gmail, los correos que tú pides expresamente que BAST AI envíe, con el destinatario, asunto y contenido que tú indicas.</p>
-  <ul>
-    <li>BAST AI <strong>no lee tu bandeja de entrada</strong> ni tus mensajes con este permiso.</li>
-    <li>No compartimos, vendemos ni cedemos datos obtenidos de Google a terceros.</li>
-    <li>No usamos esos datos para publicidad ni para entrenar modelos de inteligencia artificial.</li>
-    <li>Puedes revocar el acceso en cualquier momento en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> o desconectando Gmail en la configuración de la app.</li>
-  </ul>
-  <div class="box">
-    El uso y la transferencia a cualquier otra aplicación de la información recibida de las API de Google por parte de BAST AI se ajustarán a la
-    <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>,
-    incluidos sus requisitos de uso limitado (<em>Limited Use</em>).
-  </div>
+    <section class="bloque">
+      <h2>Quién es responsable</h2>
+      <p>
+        El responsable de BAST AI es <strong>Yeremi Shikene Sebastian Cusihuallpa</strong>, de
+        Quillabamba, provincia de La Convención, Cusco (Perú). Puedes escribirle a
+        <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a> o por el
+        <a href="https://yeremisb.com/contacto.html">formulario de contacto</a>.
+      </p>
+    </section>
 
-  <h2>3. Dónde se guardan los datos</h2>
-  <p>La mayor parte de la información permanece en tu equipo: la base de datos de chats, la carpeta de trabajo del agente y los archivos de configuración y sesión se guardan en los datos locales de la aplicación en tu usuario de Windows.</p>
-  <p>Si decides iniciar sesión con Google, los chats se sincronizan con una base de datos de Supabase accedida a través de <code>auth.yeremisb.com</code>, protegida con reglas de acceso para que solo tu cuenta pueda verlos. La clave de NVIDIA nunca se sincroniza.</p>
+    <section class="bloque">
+      <h2>Qué datos tratamos</h2>
+      <ul>
+        <li><strong>Conversaciones y archivos adjuntos:</strong> los mensajes que escribes, las imágenes y los documentos que adjuntas. Se guardan en una base de datos local (SQLite) en tu propio equipo.</li>
+        <li><strong>Clave de NVIDIA:</strong> si la configuras, se guarda solo en tu dispositivo para enviar tus mensajes al modelo de IA. Nunca se sube a nuestros servidores.</li>
+        <li><strong>Cuenta opcional:</strong> si inicias sesión con Google, tratamos tu nombre, correo electrónico y foto de perfil, y los tokens de sesión necesarios para sincronizar tus chats entre dispositivos.</li>
+        <li><strong>Correo (opcional):</strong> si conectas Gmail con OAuth, guardamos en tu dispositivo los tokens de acceso que Google emite y la configuración del remitente (servidor, puerto, correo).</li>
+        <li><strong>Datos técnicos:</strong> el registro local de la aplicación en tu equipo. No usamos analítica, publicidad ni rastreadores.</li>
+      </ul>
+    </section>
 
-  <h2>4. Terceros</h2>
-  <ul>
-    <li><strong>NVIDIA:</strong> los mensajes y adjuntos que envías se transmiten a la API de NVIDIA para generar las respuestas del asistente.</li>
-    <li><strong>Supabase / Cloudflare:</strong> autenticación y sincronización opcional de chats con tu cuenta.</li>
-    <li><strong>Google:</strong> inicio de sesión OAuth y, si lo autorizas, envío de correos mediante la API de Gmail.</li>
-    <li><strong>Tu proveedor de correo:</strong> cuando usas la opción SMTP, el correo se envía directamente mediante tu servidor.</li>
-  </ul>
-  <p>Cada uno de estos servicios trata los datos según su propia política de privacidad.</p>
+    <section class="bloque">
+      <h2>Uso de datos de Google y Gmail</h2>
+      <p>
+        Cuando conectas tu cuenta de Google solicitamos el permiso
+        <code>https://www.googleapis.com/auth/gmail.send</code>. Ese permiso se usa
+        <strong>únicamente para enviar</strong>, por la API de Gmail, los correos que tú pides
+        expresamente que BAST AI envíe, con el destinatario, asunto y contenido que tú indicas.
+      </p>
+      <ul>
+        <li>BAST AI <strong>no lee tu bandeja de entrada</strong> ni tus mensajes con este permiso.</li>
+        <li>No compartimos, vendemos ni cedemos datos obtenidos de Google a terceros.</li>
+        <li>No usamos esos datos para publicidad ni para entrenar modelos de inteligencia artificial.</li>
+        <li>Puedes revocar el acceso en cualquier momento en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> o desconectando Gmail en la configuración de la app.</li>
+      </ul>
+      <div class="aviso">
+        <p>
+          El uso y la transferencia a cualquier otra aplicación de la información recibida de las
+          API de Google por parte de BAST AI se ajustarán a la
+          <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>,
+          incluidos sus requisitos de uso limitado (<em>Limited Use</em>).
+        </p>
+      </div>
+    </section>
 
-  <h2>5. Conservación y eliminación</h2>
-  <p>Conservamos los datos mientras uses la aplicación. Puedes eliminarlos en cualquier momento borrando las conversaciones desde la propia app, cerrando sesión, o desinstalando la aplicación y borrando la carpeta de datos local <code>AppData\Roaming\YeremiSB\BAST AI</code>. Para solicitar la eliminación de datos asociados a tu cuenta, escríbenos al correo de contacto.</p>
+    <section class="bloque">
+      <h2>Dónde se guardan los datos</h2>
+      <p>
+        La mayor parte de la información permanece en tu equipo: la base de datos de chats, la
+        carpeta de trabajo del agente y los archivos de configuración y sesión se guardan en los
+        datos locales de la aplicación en tu usuario de Windows.
+      </p>
+      <p>
+        Si decides iniciar sesión con Google, los chats se sincronizan con una base de datos de
+        <strong>Supabase</strong> accedida a través de <code>auth.yeremisb.com</code>, protegida con
+        reglas de acceso para que solo tu cuenta pueda verlos. La clave de NVIDIA nunca se sincroniza.
+      </p>
+    </section>
 
-  <h2>6. Seguridad y derechos</h2>
-  <p>Aplicamos medidas razonables para proteger tu información. No obstante, ningún sistema es completamente seguro. Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a>.</p>
-  <p>BAST AI no está dirigido a menores de 13 años.</p>
+    <section class="bloque">
+      <h2>Terceros</h2>
+      <ul>
+        <li><strong>NVIDIA:</strong> los mensajes y adjuntos que envías se transmiten a la API de NVIDIA para generar las respuestas del asistente.</li>
+        <li><strong>Supabase / Cloudflare:</strong> autenticación y sincronización opcional de chats con tu cuenta.</li>
+        <li><strong>Google:</strong> inicio de sesión OAuth y, si lo autorizas, envío de correos mediante la API de Gmail.</li>
+        <li><strong>Tu proveedor de correo:</strong> cuando usas la opción SMTP, el correo se envía directamente mediante tu servidor.</li>
+      </ul>
+      <p>Cada uno de estos servicios trata los datos según su propia política de privacidad.</p>
+    </section>
 
-  <h2>7. Cambios y contacto</h2>
-  <p>Si cambiamos esta política, publicaremos la fecha de actualización aquí. Para cualquier consulta sobre privacidad: <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a>.</p>
+    <section class="bloque">
+      <h2>Conservación y eliminación</h2>
+      <p>
+        Conservamos los datos mientras uses la aplicación. Puedes eliminarlos en cualquier momento
+        borrando las conversaciones desde la propia app, cerrando sesión, o desinstalando la
+        aplicación y borrando la carpeta de datos local
+        <code>AppData\Roaming\YeremiSB\BAST AI</code>. Para solicitar la eliminación de datos
+        asociados a tu cuenta, escríbenos al correo de contacto.
+      </p>
+    </section>
+
+    <section class="bloque">
+      <h2>Seguridad y derechos</h2>
+      <p>
+        Aplicamos medidas razonables para proteger tu información. No obstante, ningún sistema es
+        completamente seguro. Puedes solicitar acceso, rectificación o eliminación de tus datos
+        escribiendo a <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a>.
+      </p>
+      <p>BAST AI no está dirigido a menores de 13 años.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>Cambios y contacto</h2>
+      <p>
+        Si cambiamos esta política, publicaremos la fecha de actualización aquí. Para cualquier
+        duda sobre privacidad escríbenos a
+        <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a>.
+      </p>
+      <div class="enlaces">
+        <a href="terminos.html">Términos del servicio</a>
+        <a href="https://yeremisb.com">Portafolio</a>
+        <a href="https://yeremisb.com/politica-de-privacidad.html">Privacidad del portafolio</a>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <a href="terminos.html">Términos del servicio</a>
-    <a href="https://yeremisb.com">yeremisb.com</a>
-    <a href="https://yeremisb.com/politica-de-privacidad.html">Privacidad del portafolio</a>
+    © Yeremi S. BΛSTIAN — 2026 · <a href="https://yeremisb.com/contacto.html" style="color: var(--accent)">Contacto</a> · Política de privacidad de BAST AI
   </footer>
-</main>
+
+  <script src="https://yeremisb.com/cursor.js"></script>
 </body>
 </html>
