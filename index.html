@@ -1,132 +1,279 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="es">
 <head>
-  <base href="/">
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="BAST AI - asistente de IA con visión, Markdown y LaTeX, SQLite local por dispositivo">
-
-  <!-- Unconditional, and not part of the splash block below: this tag used to
-       arrive only because flutter_native_splash injected it. Without it a
-       mobile browser lays the page out at a 980px viewport and scales it
-       down, so the whole app renders tiny. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="BAST AI">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <title>BAST AI</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BAST AI — Asistente de IA para el trabajo de oficina</title>
+  <meta name="description" content="BAST AI (Bast-AI) es un asistente de inteligencia artificial para Windows y la web: chatea, lee documentos (PDF, Word, Excel), redacta y envía correos con tu permiso." />
+  <link rel="canonical" href="https://ai.yeremisb.com/inicio.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Yeremi Shikene Sebastian Cusihuallpa" />
+  <meta name="theme-color" content="#0a0e0a" />
   <meta name="google-site-verification" content="YaEO6untBe9gzQ79zq1OXO8Ndzrsob2SIIFFWScoqBw" />
-  <link rel="manifest" href="manifest.json">
 
-  <script>
-    // Reload when WebKit restores the page from the back/forward cache instead
-    // of resuming it. WebKit restores a Flutter app with its frame scheduling
-    // broken: input and script keep running, but scheduled frames never
-    // render, so the app silently freezes at its last painted state.
-    //
-    // In a packaged (Pyodide) app, Python state lives in the page and is lost
-    // on reload - but WebKit's alternative is an app frozen at its last
-    // painted frame, so a fresh start is still strictly better. Gated to
-    // WebKit (every browser on iOS, Safari on macOS) because other engines
-    // restore correctly and get to keep their state.
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted &&
-        navigator.vendor && navigator.vendor.startsWith('Apple')) {
-        window.location.reload();
-      }
-    });
-  </script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BAST AI" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:title" content="BAST AI — Asistente de IA para el trabajo de oficina" />
+  <meta property="og:description" content="BAST AI (Bast-AI): chatea con inteligencia artificial, lee tus documentos y te ayuda con tareas de oficina." />
+  <meta property="og:url" content="https://ai.yeremisb.com/inicio.html" />
+  <meta property="og:image" content="https://yeremisb.com/og.jpg" />
 
-  <script>
-    var flet = {
-      pyodide: true,
-      noCdn: false,
-      webSocketEndpoint: "/ws",
-      entrypointBaseUrl: "/",
-      assetBase: "/",
-      routeUrlStrategy: "path",
-      // Only pinned when bundling. Left null, Flutter resolves CanvasKit from
-      // gstatic and the Noto fallback fonts from Google Fonts, and the build
-      // skips shipping local copies. A host serving its own runtime can assign
-      // these without also claiming a no-CDN build.
-      canvasKitBaseUrl: null,
-      // .mjs is required: python-worker.js is a module worker and loads
-      // the runtime via dynamic `import()`. Pyodide >= 0.29 also refuses
-      // to run in classic workers. Use the local copy that `flet build`
-      // drops into web/pyodide/ when --no-cdn is set; otherwise pull
-      // from jsdelivr so the build artifact can stay slim.
-      pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs",
-      pythonModuleName: "main",
-      webRenderer: "skwasm",
-      // "assets/fonts/" is the bundled Noto Emoji; null pulls it from Google Fonts.
-      fontFallbackBaseUrl: null,
-      appPackageUrl: "assets/app/app.zip"
+  <link rel="shortcut icon" href="https://yeremisb.com/favicon.ico">
+  <link rel="stylesheet" href="https://yeremisb.com/estilos.css">
+  <style>
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
-    flet.flutterAppLoaded = new Promise((resolve) => {
-      flet.flutterAppResolve = resolve;
-    });
-
-    flet.flutterAppLoaded.then((flutterApp) => {
-      console.log("Flutter app loaded");
-    });
-  </script>
-
-  <!-- fletAppConfig -->
-
-  <script src="python.js"></script>
-
-  <style id="splash-screen-style">
-    html {
-      height: 100%
+    .hero {
+      text-align: center;
+      padding: 1.5rem 0 0.5rem;
     }
 
-    body {
-      margin: 0;
-      min-height: 100%;
-      background-color: #ffffff;
-      background-size: 100% 100%;
+    .hero img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--accent-borde);
+      margin-bottom: 1rem;
     }
 
-    .center {
-      margin: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
     }
 
-    @media (prefers-color-scheme: dark) {
-      body {
-        background-color: #121212;
-      }
+    h1 span { color: var(--accent); }
+
+    .intro {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
     }
+
+    .fecha {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #a7e8c2;
+      background: var(--accent-suave);
+      border: 1px solid var(--accent-borde);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bloque {
+      margin-top: 2.75rem;
+    }
+
+    .bloque h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .bloque p,
+    .bloque li {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0.85rem;
+    }
+
+    .bloque p strong,
+    .bloque li strong { color: var(--text); }
+
+    .bloque ul {
+      list-style: none;
+      border-left: 2px solid var(--accent-borde);
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .bloque ul li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    .bloque a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tarjeta {
+      background: var(--surface);
+      border: 1px solid var(--accent-borde);
+      border-radius: 12px;
+      padding: 1.2rem 1.3rem;
+    }
+
+    .tarjeta h3 {
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tarjeta p { margin-bottom: 0; }
+
+    .aviso {
+      background: var(--surface);
+      border: 1px solid var(--accent-borde);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .aviso p:last-child { margin-bottom: 0; }
+
+    .enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .enlaces a {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent-borde);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .enlaces a:hover { background: var(--accent-suave); }
+
+    .boton-principal {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      background: var(--accent);
+      color: #071008;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .boton-principal:hover { background: var(--accent-dark); }
   </style>
-  <script id="splash-screen-script">
-    function removeSplashFromWeb() {
-      document.getElementById("splash")?.remove();
-      document.getElementById("splash-branding")?.remove();
-      document.body.style.background = "transparent";
-    }
-  </script>
 </head>
-
 <body>
-  <picture id="splash">
-    <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
-    <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
-    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
+  <header>
+    <a href="inicio.html" class="active">BAST AI</a>
+    <a href="https://yeremisb.com/index.html">Inicio</a>
+    <a href="https://yeremisb.com/portafolio.html">Portafolio</a>
+    <a href="https://yeremisb.com/sobre-mi.html">Sobre mí</a>
+    <a href="https://yeremisb.com/contacto.html">Contacto</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="logo.png" alt="Logo de BAST AI" width="72" height="72">
+      <h1>BAST <span>AI</span></h1>
+      <p class="fecha">Asistente de IA para el trabajo de oficina</p>
+      <p class="intro">
+        <strong>BAST AI</strong> (también escrito <strong>Bast-AI</strong>) es un asistente de
+        inteligencia artificial para Windows y la web. Chatea con un modelo de IA, lee tus
+        documentos, te ayuda a redactar y, si lo autorizas, envía correos en tu nombre.
+      </p>
+      <a class="boton-principal" href="https://ai.yeremisb.com/">Abrir BAST AI</a>
+    </section>
+
+    <section class="bloque">
+      <h2>¿Qué es BAST AI?</h2>
+      <p>
+        BAST AI es una aplicación de oficina con inteligencia artificial creada por
+        <strong>YeremiSB</strong> (Yeremi Shikene Sebastian Cusihuallpa). Su objetivo es ayudar a
+        personas que no son técnicas —abogados, ingenieros, administrativos, estudiantes y
+        profesionales— a resolver tareas diarias escribiendo en español: resumir un contrato,
+        leer un PDF, redactar un oficio, crear un archivo de texto o preparar un correo.
+      </p>
+      <p>
+        La aplicación es <strong>gratuita</strong>. Para conversar con la IA se usa una clave
+        personal de NVIDIA, que se guarda solo en tu dispositivo.
+      </p>
+    </section>
+
+    <section class="bloque">
+      <h2>Qué puedes hacer con BAST AI</h2>
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <h3>Chatear con IA</h3>
+          <p>Preguntas y respuestas en español, con formato Markdown, fórmulas y tablas.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Leer documentos</h3>
+          <p>Extrae texto de archivos PDF, Word, Excel, PowerPoint y texto plano.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Trabajar con archivos</h3>
+          <p>Crea, lee o edita archivos dentro de una carpeta de trabajo que tú eliges.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Enviar correos</h3>
+          <p>Envía correos con tu permiso: por Gmail (OAuth) o por SMTP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Cómo funciona</h2>
+      <ul>
+        <li>Escribes tu pregunta o pides una tarea en español.</li>
+        <li>BAST AI lee los documentos que adjuntas y responde con un modelo de inteligencia artificial.</li>
+        <li>Si hace falta una acción (crear un archivo, enviar un correo), primero te pide confirmación.</li>
+        <li>Todo el historial se guarda localmente en tu dispositivo; puedes iniciar sesión con Google si quieres sincronizarlo.</li>
+      </ul>
+    </section>
+
+    <section class="bloque">
+      <h2>Privacidad y uso responsable</h2>
+      <p>
+        Tu clave de NVIDIA y tus datos locales nunca se suben a nuestros servidores. El permiso de
+        Gmail se usa solo para enviar los correos que tú ordenas, nunca para leer tu bandeja.
+      </p>
+      <div class="aviso">
+        <p>
+          <strong>Uso responsable:</strong> BAST AI no genera, difunde ni permite crear imágenes
+          íntimas no consentidas (NCII) generadas por inteligencia artificial. Su uso está
+          limitado a tareas de productividad y oficina. El uso indebido está prohibido en nuestros
+          Términos del servicio.
+        </p>
+      </div>
+      <div class="enlaces">
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="terminos.html">Términos del servicio</a>
+        <a href="mailto:soporte@yeremisb.com">soporte@yeremisb.com</a>
+        <a href="https://yeremisb.com">yeremisb.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Yeremi S. BΛSTIAN — 2026 · <a href="https://yeremisb.com/contacto.html" style="color: var(--accent)">Contacto</a> · BAST AI
+  </footer>
+
+  <script src="https://yeremisb.com/cursor.js"></script>
+</body>
 </html>
