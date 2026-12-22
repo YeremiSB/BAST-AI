@@ -21,11 +21,14 @@
   <p id="manual" style="display:none">
     Si esta pestaña no se cierra sola, copia este código y pégalo
     en la app (Configuración → Iniciar sesión → Pegar código):<br><br>
-    <code id="code"></code>
+    <code id="code" style="display:block;max-height:180px;overflow:auto;text-align:left;font-size:11px"></code>
+    <br>
+    <button id="copiar" style="background:#43d17a;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer">Copiar código</button>
   </p>
 </div>
 <script>
   // Supabase OAuth (flujo implicito) regresa con #access_token=...&refresh_token=...&expires_in=...
+  // Si se pidieron scopes de Google (Gmail OAuth), también llegan provider_token y provider_refresh_token.
   // Guardamos la sesion donde la app la lee al arrancar:
   // SharedPreferences en web = localStorage del hilo principal con claves "flutter.<key>".
   (function () {
@@ -38,15 +41,25 @@
       expires_in: params.get("expires_in") || "3600",
       saved_at: Math.floor(Date.now() / 1000)
     };
+    if (params.get("provider_token")) {
+      session.provider_token = params.get("provider_token");
+      session.provider_refresh_token = params.get("provider_refresh_token") || "";
+      session.provider_obtained_at = Math.floor(Date.now() / 1000);
+    }
     if (session.access_token) {
       // Doble stringify: SharedPreferences (Flutter web) guarda strings como
       // JSON "..." y al leer decodifica una vez; asi la app recibe el texto JSON.
       localStorage.setItem("flutter.bast_session", JSON.stringify(JSON.stringify(session)));
       document.getElementById("msg").textContent =
         "Sesión guardada. Vuelve a la pestaña de BAST AI y recárgala: ya estarás dentro.";
-      // En escritorio (sin misma pestaña) mostramos el codigo para pegar a mano.
-      document.getElementById("code").textContent = session.access_token;
+      // En escritorio (sin misma pestaña) mostramos la sesion completa para pegar a mano.
+      document.getElementById("code").textContent = JSON.stringify(session);
       document.getElementById("manual").style.display = "block";
+      document.getElementById("copiar").onclick = function () {
+        navigator.clipboard.writeText(JSON.stringify(session)).then(function () {
+          document.getElementById("copiar").textContent = "¡Copiado!";
+        });
+      };
       setTimeout(function () { window.close(); }, 2500);
     } else {
       document.getElementById("msg").textContent =
